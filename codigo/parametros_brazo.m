@@ -18,12 +18,13 @@ P.theta0 = 45*pi/180;% [rad] angulo de operacion (grupo 18)
 P.ws  = 0.01;       % [rad/s] ancho de la tanh que suaviza Coulomb
 
 % --- Parametros identificados (Hito 2, resultados_G18.m) ---
-mp_id = 0.448549916583;      % [kg]      masa puntual en la punta
-P.R   = 1.71579751252;       % [Ohm]     resistencia de armadura
-P.K   = 0.0217947688226;     % [V s/rad] constante del motor (Kt = Ke)
-J_id  = 0.0323143309424;     % [kg m^2]  inercia total equivalente (eje de salida)
-P.b   = 0.00834345033155;    % [N m s/rad] friccion viscosa equivalente
-P.tau_c = 0.0473284374819;   % [N m]     friccion de Coulomb equivalente
+p = resultados_G18();
+mp_id = p.mp;
+P.R = p.R;
+P.K = p.K;
+J_id = p.J;
+P.b = p.b;
+P.tau_c = p.tc;
 
 % --- Masa de la punta y parametros que dependen de ella ---
 if nargin < 1, mp = mp_id; end
