@@ -1,0 +1,33 @@
+MT-7001 | Grupo 18 | Hito 2(a) | Identificadores del banco
+Numero de corridas: 30
+N	Archivo MAT	Tipo	A [V]	T [s]	Rep	ID	Firma
+01	ident_rotor_bloqueado_mas2p0V_r01.mat	rotor_bloqueado	+2.0	2.0	1	44280197	7C457145
+02	ident_rotor_bloqueado_mas2p0V_r02.mat	rotor_bloqueado	+2.0	2.0	2	44280263	60259138
+03	ident_rotor_bloqueado_mas2p0V_r03.mat	rotor_bloqueado	+2.0	2.0	3	44280301	4EAA8C55
+04	ident_rotor_bloqueado_mas3p0V_r01.mat	rotor_bloqueado	+3.0	2.0	1	44280337	08C59FB2
+05	ident_rotor_bloqueado_mas3p0V_r02.mat	rotor_bloqueado	+3.0	2.0	2	44280383	3BEB6196
+06	ident_rotor_bloqueado_mas3p0V_r03.mat	rotor_bloqueado	+3.0	2.0	3	44280423	5FD49F6A
+07	ident_sin_carga_menos2p5V_r01.mat	sin_carga	-2.5	1.5	1	44280454	288F311E
+08	ident_sin_carga_menos2p5V_r02.mat	sin_carga	-2.5	1.5	2	44280522	2945A5E1
+09	ident_sin_carga_menos2p5V_r03.mat	sin_carga	-2.5	1.5	3	44280559	6AFC375C
+10	ident_sin_carga_menos1p5V_r01.mat	sin_carga	-1.5	1.5	1	44280596	35F72941
+11	ident_sin_carga_menos1p5V_r02.mat	sin_carga	-1.5	1.5	2	44280631	04C17C74
+12	ident_sin_carga_menos1p5V_r03.mat	sin_carga	-1.5	1.5	3	44280668	6F19DDD3
+13	ident_sin_carga_mas1p0V_r01.mat	sin_carga	+1.0	1.5	1	44280702	3108C599
+14	ident_sin_carga_mas1p0V_r02.mat	sin_carga	+1.0	1.5	2	44280737	72A7F20E
+15	ident_sin_carga_mas1p0V_r03.mat	sin_carga	+1.0	1.5	3	44280773	7B854C6F
+16	ident_sin_carga_mas1p5V_r01.mat	sin_carga	+1.5	1.5	1	44280808	787D908C
+17	ident_sin_carga_mas1p5V_r02.mat	sin_carga	+1.5	1.5	2	44280842	06EAC249
+18	ident_sin_carga_mas1p5V_r03.mat	sin_carga	+1.5	1.5	3	44280878	4345D016
+19	ident_sin_carga_mas2p5V_r01.mat	sin_carga	+2.5	1.5	1	44280912	674C65E7
+20	ident_sin_carga_mas2p5V_r02.mat	sin_carga	+2.5	1.5	2	44280947	6C54D1E8
+21	ident_sin_carga_mas2p5V_r03.mat	sin_carga	+2.5	1.5	3	44280981	59F83F52
+22	ident_escalon_mas1p0V_r01.mat	escalon	+1.0	3.0	1	44281016	59A9094E
+23	ident_escalon_mas1p0V_r02.mat	escalon	+1.0	3.0	2	44281060	33039D04
+24	ident_escalon_mas1p0V_r03.mat	escalon	+1.0	3.0	3	44281101	6D932A20
+25	ident_escalon_mas1p5V_r01.mat	escalon	+1.5	3.0	1	44281142	462665B8
+26	ident_escalon_mas1p5V_r02.mat	escalon	+1.5	3.0	2	44281185	7174AD31
+27	ident_escalon_mas1p5V_r03.mat	escalon	+1.5	3.0	3	44281227	35F57A0D
+28	ident_escalon_mas2p5V_r01.mat	escalon	+2.5	3.0	1	44281271	444F76C8
+29	ident_escalon_mas2p5V_r02.mat	escalon	+2.5	3.0	2	44281322	2D14619D
+30	ident_escalon_mas2p5V_r03.mat	escalon	+2.5	3.0	3	44281365	759E52AA
