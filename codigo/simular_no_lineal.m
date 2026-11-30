@@ -18,8 +18,6 @@ C = controladores_dados();
 assert(numel(C)==4, 'Se esperan exactamente cuatro controladores.');
 K = [[C.Kp].',[C.Ki].',[C.Kd].'];
 nomC = {C.nombre};
-nomS = {'S1: escalon pequeno','S2: escalon grande', ...
-        'S3: perturbacion','S4: masa +50%'};
 
 % Cada fila corresponde a un controlador; cada columna a un escenario.
 puntajes = zeros(4,4);
@@ -103,19 +101,14 @@ salida = struct('tabla',tabla,'puntajes',puntajes,'metricas',{medidas}, ...
     'corridas',{salidas},'fallo',fallo,'eleccion',elegido, ...
     'zeta',zeta,'prediccion',pred,'tabla_metricas',tablaMetricas);
 
-% Figuras de los 16 casos (dos paneles por tipo de senal).
-[figTheta,figU] = graficarEscenarios(salidas,nomC,nomS);
+% Mostrar solo S4: angulo y voltaje de los cuatro controladores.
+graficarS4(salidas,nomC);
 dirOut = fullfile(fileparts(mfilename('fullpath')),'resultados_c_G18');
 if ~exist(dirOut,'dir'), mkdir(dirOut); end
 writetable(tabla,fullfile(dirOut,'puntajes_G18.csv'));
 writetable(tablaMetricas,fullfile(dirOut,'metricas_G18.csv'));
 save(fullfile(dirOut,'simulaciones_G18.mat'),'salida');
-try
-    exportgraphics(figTheta,fullfile(dirOut,'angulos_G18.png'),'Resolution',180);
-    exportgraphics(figU,fullfile(dirOut,'voltajes_G18.png'),'Resolution',180);
-catch ME
-    warning('No se exportaron los PNG: %s',ME.message);
-end
+
 
 % La plantilla oficial requiere solo numeros. No sobrescribir sin permiso.
 archivo = fullfile(fileparts(mfilename('fullpath')),'controlador_G18.m');
@@ -266,35 +259,70 @@ for k=1:4
 end
 end
 
-function [figTheta,figU] = graficarEscenarios(salidas,nomC,nomS)
-figTheta = figure('Name','Escenarios G18: angulos');
-for esc=1:4
-    subplot(2,2,esc); hold on;
-    for k=1:4
-        o=salidas{k,esc};
-        plot(o.t,o.theta*180/pi,'LineWidth',1.5,'DisplayName',nomC{k});
-    end
-    plot(o.t,o.r*180/pi,'--','LineWidth',1.5,'DisplayName','Referencia');
-    grid on; xlabel('Tiempo [s]'); ylabel('Angulo [grados]');
-    title(nomS{esc},'Interpreter','none');
-    if esc==1, legend('Location','best'); end
+function graficarS4(salidas,nomC)
+% C4 primero, C3 al final
+orden = [4 1 2 3];
+%% FIGURA 1: ANGULO
+figure('Name','S4: Angulo');
+hold on;
+ref = salidas{3,4};
+% Referencia primero, para que no tape las curvas
+hRef = plot(ref.t,ref.r*180/pi,'--', ...
+    'LineWidth',1.5);
+hTheta = gobjects(1,4);
+for j = 1:4
+
+    k = orden(j);
+    o = salidas{k,4};
+
+    hTheta(j) = plot(o.t,o.theta*180/pi, ...
+        'LineWidth',1.5);
+
 end
 
-figU = figure('Name','Escenarios G18: voltajes');
-for esc=1:4
-    subplot(2,2,esc); hold on;
-    for k=1:4
-        o=salidas{k,esc};
-        plot(o.t,o.u,'LineWidth',1.5,'DisplayName',nomC{k});
-    end
-    plot([o.t(1) o.t(end)],[12 12],':','LineWidth',1.5, ...
-         'HandleVisibility','off');
-    plot([o.t(1) o.t(end)],[-12 -12],':','LineWidth',1.5, ...
-         'HandleVisibility','off');
-    grid on; xlabel('Tiempo [s]'); ylabel('Voltaje comandado [V]');
-    title(nomS{esc},'Interpreter','none'); ylim([-13 13]);
-    if esc==1, legend('Location','best'); end
+grid on;
+xlabel('Tiempo [s]');
+ylabel('Angulo [grados]');
+title('S4: masa +50%','Interpreter','none');
+
+xlim([0 8]);
+
+legend([hTheta hRef], ...
+    [nomC(orden),{'Referencia'}], ...
+    'Location','best');
+
+
+%% FIGURA 2: VOLTAJE
+
+figure('Name','S4: Voltaje');
+hold on;
+
+% Limites de saturacion
+plot([0 8],[12 12],':', ...
+    'LineWidth',1.5,'HandleVisibility','off');
+
+plot([0 8],[-12 -12],':', ...
+    'LineWidth',1.5,'HandleVisibility','off');
+
+hU = gobjects(1,4);
+
+for j = 1:4
+
+    k = orden(j);
+    o = salidas{k,4};
+
+    hU(j) = plot(o.t,o.u, ...
+        'LineWidth',1.5);
 end
+
+grid on;
+xlabel('Tiempo [s]');
+ylabel('Voltaje comandado [V]');
+title('S4: masa +50%','Interpreter','none');
+
+xlim([0 8]);
+ylim([-13 13]);
+legend(hU,nomC(orden),'Location','best');
 end
 
 function s = sufijoFallo(esFallo)
