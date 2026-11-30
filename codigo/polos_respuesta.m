@@ -85,6 +85,37 @@ fprintf('Voltaje necesario para sostener 45 grados = %.4f V\n',ueq);
 fprintf('C2 y C3: error estacionario nulo ante entradas constantes (si no saturan).\n');
 fprintf('C4: inestable; no tiene error estacionario definido.\n');
 
+% Guardar los resultados que respaldan los polos, el amortiguamiento,
+% las respuestas lineales y el analisis del error estacionario.
+salida.ganancias = ganancias;
+salida.parametros_identificados = p;
+salida.configuracion = struct('L',L,'N',N,'eta',eta,'mb',mb, ...
+    'l',l,'g',g,'theta0',theta0,'tau',tau,'Nf',Nf);
+salida.G = G;
+salida.Gd = Gd;
+salida.transferencias_cerradas = T;
+salida.error_C1 = struct('G0_rad_V',G0,'u_equilibrio_V',ueq, ...
+    'error_referencia_10deg',err_ref_10, ...
+    'error_par_04Nm_deg',err_par_04, ...
+    'theta_equilibrio_rad',thetaP, ...
+    'error_gravedad_deg',err_gravedad);
+
+% Las series de la figura lineal se guardan con su vector de tiempo.
+t = (0:0.005:20).';
+salida.t_lineal_s = t;
+salida.theta_lineal = cell(4,1);
+for k = 1:4
+    if estable(k)
+        salida.theta_lineal{k} = step(T{k},t);
+    end
+end
+
+dirOut = fullfile(fileparts(mfilename('fullpath')),'resultados_c_G18');
+if ~exist(dirOut,'dir'), mkdir(dirOut); end
+archivoMAT = fullfile(dirOut,'polos_respuesta_G18.mat');
+save(archivoMAT,'salida');
+fprintf('Polos, respuestas lineales y errores guardados en: %s\n',archivoMAT);
+
 % Figura 1: polos cercanos al eje imaginario (zoom).
 figure;
 for k = 1:4
@@ -99,10 +130,9 @@ end
 
 % Figura 2: escalon lineal de referencia, solo lazos estables.
 figure; hold on;
-t = 0:0.005:20;
 for k = 1:3
-    y = step(T{k},t);
-    plot(t,y,'LineWidth',1.5,'DisplayName',nombres{k});
+    plot(t,salida.theta_lineal{k},'LineWidth',1.5, ...
+        'DisplayName',nombres{k});
 end
 grid on; xlabel('Tiempo [s]'); ylabel('Delta theta / Delta referencia');
 title('Respuesta lineal a un escalon de referencia','Interpreter','none');

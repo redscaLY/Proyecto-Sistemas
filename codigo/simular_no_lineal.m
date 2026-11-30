@@ -99,15 +99,23 @@ fprintf('Prediccion: S1 OS=%.4g%%, ts=%.4g s, ess=%.4g deg; S3 dev=%.4g deg\n', 
 
 salida = struct('tabla',tabla,'puntajes',puntajes,'metricas',{medidas}, ...
     'corridas',{salidas},'fallo',fallo,'eleccion',elegido, ...
-    'zeta',zeta,'prediccion',pred,'tabla_metricas',tablaMetricas);
+    'zeta',zeta,'prediccion',pred,'tabla_metricas',tablaMetricas, ...
+    'parametros_identificados',p,'configuracion',par, ...
+    'ganancias',K,'nombres_controladores',{nomC});
 
-% Mostrar solo S4: angulo y voltaje de los cuatro controladores.
-graficarS4(salidas,nomC);
 dirOut = fullfile(fileparts(mfilename('fullpath')),'resultados_c_G18');
 if ~exist(dirOut,'dir'), mkdir(dirOut); end
+% El MAT permite respaldar cada cifra del informe sin recalcular los casos.
+% salida.corridas{k,esc}: tiempo, estados, referencia y voltajes de Ck/Sesc.
+% salida.metricas{k,esc}: metricas oficiales de esa misma corrida.
+% Se guardan tambien las tablas y los parametros como variables directas
+% para facilitar su inspeccion con load('simulaciones_G18.mat').
+archivoMAT = fullfile(dirOut,'simulaciones_G18.mat');
+save(archivoMAT,'salida','tabla','tablaMetricas','puntajes', ...
+    'zeta','pred','p','par','K','nomC');
+fprintf('Resultados de las 16 simulaciones guardados en: %s\n',archivoMAT);
 writetable(tabla,fullfile(dirOut,'puntajes_G18.csv'));
 writetable(tablaMetricas,fullfile(dirOut,'metricas_G18.csv'));
-save(fullfile(dirOut,'simulaciones_G18.mat'),'salida');
 
 
 % La plantilla oficial requiere solo numeros. No sobrescribir sin permiso.
@@ -124,6 +132,8 @@ else
     warning('Predicciones no finitas: revise las corridas antes de crear controlador_G18.m.');
 end
 
+% Las figuras se generan al final: un error grafico no impide guardar el MAT.
+graficarS4(salidas,nomC);
 fprintf('Simulaciones realizadas con el PID digital y las metricas oficiales.\n');
 end
 
