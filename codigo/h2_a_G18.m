@@ -1,10 +1,8 @@
 function salida = h2_a_G18(accion)
-%H2_A_G18  Identificacion y graficas del Hito 2(a), SOLO MATLAB.
 % USO:
 %   h2_a_G18('identificar')   % Reutiliza las 30 corridas ya adquiridas.
 %   h2_a_G18('adquirir')      % OPCIONAL: obtiene corridas desde banco_G18.p.
-% Los 30 MAT estan en ../datos/identificación/ respecto a codigo/.
-% La salida oficial se escribe en resultados_G18.m, campos R,K,J,b,tc,mp.
+% Los 30 MAT estan en ../datos/identificación/.
 if nargin<1 || isempty(accion), accion='identificar'; end
 switch lower(char(accion))
     case 'adquirir'
@@ -50,7 +48,7 @@ for k=1:numel(archivos)
     assert(all(isfinite(d.i(:))) && all(isfinite(d.theta(:))));
     assert(all(diff(d.t(:))>0),'Vector de tiempos invalido.');
     assert(abs(d.exp.A)<=3.0+1e-8,'Amplitud inesperada: revisar plan.');
-    ids(end+1)=double(d.id); %#ok<AGROW>
+    ids(end+1)=double(d.id);
     d.archivo=archivos(k).name;
     if isempty(pruebas), pruebas=d; else, pruebas(end+1)=d; end %#ok<AGROW>
 end
@@ -80,7 +78,7 @@ for k=1:numel(pruebas)
     ventana=d.t>=0.6 & d.t<=d.t(end)-0.05;
     corriente=mean(d.i(ventana));
     assert(abs(corriente)>0.1,'Corriente demasiado baja para identificar R.');
-    R_i(end+1)=d.exp.A/corriente; %#ok<AGROW>
+    R_i(end+1)=d.exp.A/corriente;
 end
 R=mean(R_i); sR=std(R_i,0);
 
@@ -102,10 +100,10 @@ for k=1:numel(pruebas)
     if K_est<=0 || ~isfinite(K_est)
         error('K no fisico en %s: revisar estacionariedad.',d.archivo);
     end
-    K_i(end+1)=K_est; %#ok<AGROW>
-    velocidades(end+1)=omega; %#ok<AGROW>
-    corrientes(end+1)=i_ss; %#ok<AGROW>
-    amplitudes(end+1)=d.exp.A; %#ok<AGROW>
+    K_i(end+1)=K_est;
+    velocidades(end+1)=omega;
+    corrientes(end+1)=i_ss;
+    amplitudes(end+1)=d.exp.A; 
 end
 assert(numel(K_i)>=9,'Insuficientes velocidades distintas sin carga.');
 assert(any(velocidades>0.2) && any(velocidades<-.2), ...
@@ -135,7 +133,7 @@ for k=1:numel(grupos)
     r=grupos(k);
     obj=@(z) costo_condicion(cambiar(base,'J0',z),r);
     z=fminbnd(obj,0.0005,0.01,optimset('TolX',1e-6,'Display','off'));
-    J0_i(end+1)=z; %#ok<AGROW>
+    J0_i(end+1)=z; 
 end
 assert(numel(J0_i)>=3,'Se requieren multiples amplitudes sin carga.');
 J0=median(J0_i); sJ0=std(J0_i,0);
@@ -149,7 +147,7 @@ for k=1:numel(grupos)
     r=grupos(k);
     obj=@(z) costo_condicion(cambiar(base,'mp',z),r);
     z=fminbnd(obj,0.1,0.9,optimset('TolX',1e-5,'Display','off'));
-    mp_i(end+1)=z; %#ok<AGROW>
+    mp_i(end+1)=z;
 end
 assert(numel(mp_i)>=3,'Se requieren multiples amplitudes con carga.');
 mp=median(mp_i); smp=std(mp_i,0);
@@ -182,9 +180,9 @@ for ini=1:size(factores,1)
         [q,costo,estado]=fminsearch(fun,q0,opts);
         v=desacotar(q,lim_inf,lim_sup);
     end
-    soluciones(ini,:)=v; %#ok<AGROW>
-    costes(ini)=costo; %#ok<AGROW>
-    estados(ini)=estado; %#ok<AGROW>
+    soluciones(ini,:)=v;
+    costes(ini)=costo;
+    estados(ini)=estado;
     if estado<=0
         warning('Inicio %d: optimizador termino sin convergencia confirmada.',ini);
     end
@@ -336,7 +334,7 @@ end
 function escribir_resultados(ruta,p)
 fid=fopen(ruta,'w');
 assert(fid>0,'No se pudo crear resultados_G18.m.');
-limpieza=onCleanup(@() fclose(fid)); %#ok<NASGU>
+limpieza=onCleanup(@() fclose(fid));
 fprintf(fid,'function p = resultados_G18()\n');
 fprintf(fid,'%%RESULTADOS_G18 Parametros identificados - Hito 2. MT-7001 II-2026.\n');
 fprintf(fid,'%%   Solo numeros, en SI. Mecanica referida al EJE DE SALIDA.\n');
